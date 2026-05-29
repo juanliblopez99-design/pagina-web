@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camila De La Pava · Browns Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#0a0a0a;
+  --gold:#c9a84c;
+  --gold-light:#e8c97a;
+  --gold-dim:#7a5f28;
+  --cream:#f5f0e8;
+  --beige:#e8dfc8;
+  --white:#ffffff;
+  --gray:#8a8a8a;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--cream);
+  font-family:'Montserrat',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem 3rem;
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;letter-spacing:0.18em;
+  color:var(--gold);font-weight:400;text-transform:uppercase;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  color:var(--cream);font-size:0.7rem;letter-spacing:0.2em;
+  text-decoration:none;text-transform:uppercase;
+  transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--gold)}
+#inicio{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:var(--black);
+}
+.hero-bg-pattern{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 30%, rgba(201,168,76,0.04) 0%, transparent 40%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.hero-content{
+  position:relative;text-align:center;padding:2rem;
+  animation:fadeUp 1.2s ease forwards;
+}
+.hero-eyebrow{
+  font-size:0.65rem;letter-spacing:0.4em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:1.5rem;
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;width:40px;height:1px;background:var(--gold);
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,8vw,6.5rem);
+  font-weight:300;line-height:1.05;
+  color:var(--white);margin-bottom:0.3rem;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,2.5vw,1.6rem);
+  font-weight:300;font-style:italic;
+  color:var(--beige);letter-spacing:0.08em;margin-bottom:2.5rem;
+}
+.hero-divider{
+  width:1px;height:60px;background:linear-gradient(to bottom,var(--gold),transparent);
+  margin:0 auto 2.5rem;
+}
+.hero-tagline{
+  font-size:0.75rem;letter-spacing:0.25em;color:var(--gray);
+  text-transform:uppercase;margin-bottom:3rem;
+}
+.hero-cta{
+  display:inline-block;
+  border:1px solid var(--gold);
+  color:var(--gold);padding:1rem 2.5rem;
+  font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all 0.4s;
+  position:relative;overflow:hidden;
+}
+.hero-cta::before{
+  content:'';position:absolute;inset:0;
+  background:var(--gold);transform:translateX(-101%);
+  transition:transform 0.4s ease;
+}
+.hero-cta:hover::before{transform:translateX(0)}
+.hero-cta:hover{color:var(--black)}
+.hero-cta span{position:relative;z-index:1}
+section{padding:6rem 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-eyebrow{
+  font-size:0.65rem;letter-spacing:0.4em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.5rem);font-weight:300;
+  color:var(--white);line-height:1.1;
+}
+.section-title em{font-style:italic;color:var(--gold)}
+.gold-line{
+  width:60px;height:1px;background:var(--gold);
+  margin:1.5rem auto 0;
+}
+#servicios{background:var(--black)}
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1px;max-width:1100px;margin:0 auto;
+  border:1px solid rgba(201,168,76,0.2);
+}
+.service-card{
+  padding:3rem 2.5rem;
+  border:1px solid rgba(201,168,76,0.1);
+  transition:all 0.4s;
+  position:relative;overflow:hidden;
+  background:rgba(255,255,255,0.01);
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;background:var(--gold);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.service-card:hover{background:rgba(201,168,76,0.04)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:300;
+  color:rgba(201,168,76,0.15);
+  line-height:1;margin-bottom:1.5rem;
+}
+.service-name{
+  font-size:0.8rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--white);margin-bottom:0.8rem;
+}
+.service-desc{
+  font-size:0.8rem;line-height:1.8;color:var(--gray);
+}
+.service-tag{
+  display:inline-block;margin-top:1.5rem;
+  font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(201,168,76,0.3);
+  padding:0.3rem 0.8rem;
+}
+#galeria{background:rgba(255,255,255,0.01)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;max-width:900px;margin:0 auto;
+}
+.gallery-item{
+  position:relative;overflow:hidden;aspect-ratio:4/5;
+  cursor:pointer;
+}
+.gallery-item:first-child{
+  grid-column:span 2;aspect-ratio:16/9;
+}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(20%);
+  transition:transform 0.6s ease, filter 0.6s ease;
+}
+.gallery-item:hover img{
+  transform:scale(1.05);filter:grayscale(0%);
+}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 50%);
+  opacity:0;transition:opacity 0.4s;
+  display:flex;align-items:flex-end;padding:1.5rem;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-label{
+  font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);
+}
+#contacto{
+  background:var(--black);
+  border-top:1px solid rgba(201,168,76,0.15);
+}
+.contact-inner{max-width:700px;margin:0 auto;text-align:center}
+.contact-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.2rem,3vw,2rem);
+  font-weight:300;font-style:italic;
+  color:var(--beige);margin-bottom:3rem;line-height:1.6;
+}
+.contact-links{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;
+  margin-bottom:4rem;
+}
+.contact-btn{
+  display:flex;align-items:center;gap:0.8rem;
+  padding:1rem 2rem;
+  border:1px solid rgba(201,168,76,0.35);
+  color:var(--cream);text-decoration:none;
+  font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;
+  transition:all 0.3s;
+  min-width:220px;justify-content:center;
+}
+.contact-btn:hover{
+  border-color:var(--gold);color:var(--gold);
+  background:rgba(201,168,76,0.05);
+}
+.contact-btn svg{flex-shrink:0}
+.contact-city{
+  font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--gold-dim);
+}
+.contact-city span{color:var(--gold)}
+footer{
+  padding:2rem 3rem;
+  border-top:1px solid rgba(201,168,76,0.1);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;letter-spacing:0.15em;color:var(--gold);
+  font-weight:400;text-transform:uppercase;
+}
+.footer-copy{
+  font-size:0.6rem;letter-spacing:0.2em;color:var(--gold-dim);
+  text-transform:uppercase;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:600px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.2rem}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item:first-child{grid-column:span 1;aspect-ratio:4/5}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Browns Studio</div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<section id="inicio">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Micropigmentación · Cali, Colombia</div>
+    <h1 class="hero-title">Camila<br><em>De La Pava</em></h1>
+    <p class="hero-subtitle">Browns Studio</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">El arte de realzar tu belleza natural</p>
+    <a href="#galeria" class="hero-cta"><span>Ver mi trabajo</span></a>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Lo que ofrezco</p>
+    <h2 class="section-title">Mis <em>Servicios</em></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <div class="service-name">Micropigmentación de Cejas</div>
+      <p class="service-desc">Técnica semipermanente que imita el trazo natural del vello. Diseño personalizado según la morfología de tu rostro para cejas perfectas y naturales.</p>
+      <span class="service-tag">Efecto Pelo a Pelo</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">02</div>
+      <div class="service-name">Sombreado de Cejas</div>
+      <p class="service-desc">Técnica que aporta volumen y definición con un acabado suave degradado. Ideal para quienes buscan cejas densas y con presencia.</p>
+      <span class="service-tag">Ombre · Powder Brows</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">03</div>
+      <div class="service-name">Micropigmentación de Labios</div>
+      <p class="service-desc">Perfilado y relleno semipermanente que define el contorno y aporta color natural a tus labios. Luce perfecta sin maquillaje todos los días.</p>
+      <span class="service-tag">Lip Blush · Aquarelle</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">04</div>
+      <div class="service-name">Retoque & Mantenimiento</div>
+      <p class="service-desc">Sesión de perfeccionamiento para mantener la intensidad y definición del pigmento. Recomendada entre 4 y 8 semanas después del procedimiento inicial.</p>
+      <span class="service-tag">Touch Up</span>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Resultados reales</p>
+    <h2 class="section-title">Mi <em>Galería</em></h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="img/foto1.jpg" alt="Resultado micropigmentación cejas">
+      <div class="gallery-overlay"><span class="gallery-label">Micropigmentación · Cejas</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="img/foto2.jpg" alt="Resultado cejas naturales">
+      <div class="gallery-overlay"><span class="gallery-label">Pelo a Pelo · Natural</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="img/foto3.jpg" alt="Cejas definidas">
+      <div class="gallery-overlay"><span class="gallery-label">Ombre Brows · Definición</span></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="img/foto4.jpg" alt="Antes y después cejas">
+      <div class="gallery-overlay"><span class="gallery-label">Antes & Después</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="contact-inner">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Agenda tu cita</p>
+      <h2 class="section-title">¿Lista para <em>transformar</em> tu mirada?</h2>
+      <div class="gold-line"></div>
+    </div>
+    <p class="contact-tagline reveal">"Cada procedimiento es único, diseñado especialmente para ti y tu belleza natural."</p>
+    <div class="contact-links reveal">
+      <a href="https://wa.me/573102869183" class="contact-btn" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10c0 5 3.5 7.5 7.5 7.5M16.5 14c-1 0-2.5-1-2.5-2.5s1-2.5 2.5-2.5 2.5 1 2.5 2.5-1 2.5-2.5 2.5z"/></svg>
+        WhatsApp · 310 286 9183
+      </a>
+      <a href="https://instagram.com/camiladelapava.studio" class="contact-btn" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        @camiladelapava.studio
+      </a>
+    </div>
+    <p class="contact-city reveal">📍 <span>Cali</span>, Valle del Cauca · Colombia</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Camila De La Pava · Browns Studio</div>
+  <div class="footer-copy">© 2026 · Micropigmentación · Cali</div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, {threshold: 0.1});
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
